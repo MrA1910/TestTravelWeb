@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLuxe | Minimalist Travel</title>
+    <style>
+        /* Base Variables & Reset */
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --bg-color: #fdfdfd;
+            --text-main: #333;
+            --text-light: #666;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Typography & Utilities */
+        h1, h2, h3 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        /* Navigation Menu */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        header h2 {
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        /* Main Layout */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Hero Banner Section */
+        section#hero {
+            width: 100%;
+            height: 70vh;
+            /* Using a high-quality Unsplash image for the background */
+            background: linear-gradient(rgba(44, 62, 80, 0.6), rgba(44, 62, 80, 0.6)), 
+                        url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 1rem;
+            box-sizing: border-box;
+        }
+
+        section#hero h1 {
+            color: white;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        section#hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+        }
+
+        /* Featured Destinations Grid */
+        section#destinations {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        section#destinations h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        article.grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Destination Cards */
+        figure {
+            margin: 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        figure:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        figcaption {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        figcaption h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        figcaption p {
+            color: var(--text-light);
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Call to Action Button */
+        a.btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        a.btn:hover {
+            background: #c0392b;
+        }
+
+        /* Pure CSS Custom Modal Using the :target Pseudo-class */
+        dialog {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(44, 62, 80, 0.85);
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        /* When the dialog's ID is the active URL hash, it displays */
+        dialog:target {
+            display: flex;
+        }
+
+        form.modal-content {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        form.modal-content a.close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: var(--text-light);
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        form.modal-content a.close:hover {
+            color: var(--accent);
+        }
+
+        form.modal-content input {
+            width: 100%;
+            padding: 0.75rem;
+            margin: 1.5rem 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>WanderLuxe</h2>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#destinations">Journeys</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Curated Explorations</h1>
+            <p>Seamlessly designed itineraries for the modern, minimalist traveler.</p>
+        </section>
+
+        <section id="destinations">
+            <h2>Featured Routes</h2>
+            
+            <article class="grid">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1542051812-bb400c2e1eb1?auto=format&fit=crop&w=800&q=80" alt="Tokyo cityscape">
+                    <figcaption>
+                        <h3>Tokyo to Osaka, Japan</h3>
+                        <p>Experience the seamless blend of ultramodern cityscapes and historical architecture via high-speed transit. A journey of neon lights and quiet temples.</p>
+                        <a href="#booking-modal" class="btn">View Itinerary</a>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=800&q=80" alt="Seoul architecture">
+                    <figcaption>
+                        <h3>Seoul, South Korea</h3>
+                        <p>Dive into dynamic culture, cutting-edge technology, and unparalleled street food. Navigate from the bustling markets to serene mountain paths.</p>
+                        <a href="#booking-modal" class="btn">View Itinerary</a>
+                    </figcaption>
+                </figure>
+
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=800&q=80" alt="Ho Chi Minh City streets">
+                    <figcaption>
+                        <h3>Ho Chi Minh City, Vietnam</h3>
+                        <p>A vibrant hub featuring rich history, timeless architecture, and world-class culinary experiences woven into everyday street life.</p>
+                        <a href="#booking-modal" class="btn">View Itinerary</a>
+                    </figcaption>
+                </figure>
+            </article>
+        </section>
+    </main>
+
+    <dialog id="booking-modal">
+        <form class="modal-content">
+            <a href="#" class="close" aria-label="Close">&times;</a>
+            <h2 style="margin-bottom: 0.5rem;">Access Itinerary</h2>
+            <p style="color: #666; margin-top: 0;">Enter your email to unlock the full daily schedule and mapping data for this route.</p>
+            
+            <input type="email" placeholder="hello@example.com" required>
+            
+            <a href="#" class="btn" style="display: block;">Send Access Link</a>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>&copy; 2026 WanderLuxe Travel. Built with semantic HTML & modern CSS.</p>
+    </footer>
+
+</body>
+</html>
